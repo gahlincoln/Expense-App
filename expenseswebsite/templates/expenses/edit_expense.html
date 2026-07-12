@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="row">
+        <h1>Edit Expense</h1>
+        <div class="col-md-10">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'expenses' %}">Expenses</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Edit Expenses</li>
+                </ol>
+            </nav>
+        </div>
+        
+        <div class="col-md-2">
+            <a href="{% url 'delete_expense' expense.id %}" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#delete{{expense.id}}">Delete</a>
+        </div>
+        {% comment %} modal {% endcomment %}
+    <div class="modal" id="delete{{expense.id}}" tabindex="-1" role="dialog" aria-labelledby="myLoadLabel1" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Delete Expense</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <p>Are you sure you want to delete ?</p>
+            </div>
+            <div class="modal-footer">
+                <form method='POST' action="{% url 'delete_expense' expense.id %}">
+                    {% csrf_token %}
+                    <input type="submit" class="btn btn-danger" value="Delete">
+                </form>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    
+    <div class="card pt-2 px-2">
+        <form method="POST" action="{% url 'edit_expense' expense.id %}">
+            {% include 'partials/_messages.html' %}
+            <div class="card-body">
+                {% csrf_token %}
+                
+                <!-- Amount Field -->
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" class="form-control form-control-sm" id="amount" name="amount" value="{{fieldValues.amount}}" step="0.01">
+                </div>
+                
+                <br/>
+                
+                <!-- Description Field -->
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" class="form-control form-control-sm" id="description" name="description" value="{{fieldValues.description}}">
+                </div>
+                <br/>
+                
+                <!-- Category Field -->
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select class="form-control form-control-sm" name="category" id="category" >
+                        <option value="1">Choose ...</option>
+                        {% for category in categories %}
+                            <option value="{{category.name}}" {% if category.name|stringformat:"s" == fieldValues.category %}selected{% endif %}>{{category.name}}</option>
+                        {% endfor %}
+                        
+                    </select>
+                </div>
+                <br/>
+                
+                <!-- Date of Expense Field -->
+                <div class="form-group">
+                    <label for="expense_date">Date of Expense</label>
+                    <input type="date" class="form-control" id="expense_date" name="expense_date" value="{{expense_date | date:'Y-m-d' }}">
+                </div>
+                <br/>
+                <!-- Submit Button -->
+                <input type="submit" value="Save" class="btn btn-primary">
+            </div>
+        </form>
+           
+    </div>
+    
+{% endblock %}
+
+
+

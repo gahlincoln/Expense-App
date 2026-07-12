@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="row">
+        <h1>Add Expense</h1>
+        <div class="col-md-10">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'expenses' %}">Expenses</a></li>
+                <li class="breadcrumb-item active" aria-current="page">My Expenses</li>
+                </ol>
+            </nav>
+        </div>
+    
+        <div class="col-md-2">
+            <a href="{% url 'add_expense' %}" class="btn btn-primary">Add Expense</a>
+        </div>
+    </div>
+
+    
+    <div class="card pt-2 px-2">
+        <form method="POST" action="{% url 'add_expense' %}">
+            {% include 'partials/_messages.html' %}
+            <div class="card-body">
+                {% csrf_token %}
+                
+                <!-- Amount Field -->
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" class="form-control form-control-sm" id="amount" name="amount" value="{{fieldValues.amount}}" step="0.01">
+                </div>
+                
+                <br/>
+                
+                <!-- Description Field -->
+                <div class="form-group">
+                    <label for="Description">Description</label>
+                    <input type="text" class="form-control form-control-sm" id="description" name="description" value="{{fieldValues.description}}">
+                </div>
+                <br/>
+                
+                <!-- Category Field -->
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select class="form-control form-control-sm" name="category" id="category" >
+                        <option value="1">Choose ...</option>
+                        {% for category in categories %}
+                            <option value="{{category.name}}" {% if category.name|stringformat:"s" == fieldValues.category %}selected{% endif %}>{{category.name}}</option>
+                        {% endfor %}
+                        
+                    </select>
+                </div>
+                <br/>
+                
+                <!-- Date of Expense Field -->
+                <div class="form-group">
+                    <label for="date">Date of Expense</label>
+                    <input type="date" class="form-control" id="expense_date" name="expense_date" value="{{fieldValues.expense_date}}">
+                </div>
+                <br/>
+                <!-- Submit Button -->
+                <input type="submit" value="Submit" class="btn btn-primary">
+            </div>
+        </form>
+           
+    </div>
+    
+{% endblock %}
+
+
+

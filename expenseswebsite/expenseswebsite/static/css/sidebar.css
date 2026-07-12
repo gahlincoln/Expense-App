@@ -1,0 +1,36 @@
+.nav-link[data-toggle="collapse"] {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-link[data-toggle="collapse"] .fa-chevron-down {
+  transition: transform 0.3s ease;
+}
+
+.nav-link[data-toggle="collapse"].collapsed .fa-chevron-down {
+  transform: rotate(-180deg);
+}
+
+.collapsse {
+  display: none; /* Initially hide the sublist */
+  padding-left: 1rem; /* Indent the sublist */
+  overflow: hidden; /* Prevent content overflow during transition */
+  transition: max-height 0.3s ease; /* Smooth transition for height */
+  max-height: 0; /* Important for initial hidden state and transition */
+}
+
+.collapsse.show {
+  display: block; /* Show the sublist when the "show" class is added */
+  max-height: 500px; /* Set a large max-height to accommodate content (adjust as needed) */
+  transition: height 0.5s ease;
+}
+
+.collapsse li {
+  list-style: none; /* Remove default list styling */
+}
+
+.collapsse li a.nav-link {
+    padding-left: 1.5rem; /* further indent sub list items */
+}
